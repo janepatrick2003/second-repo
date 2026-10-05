@@ -1,0 +1,74 @@
+Use both: a few quick terminal checks first to confirm the new code is running, then the app itself to confirm it works for real users. The terminal checks take two minutes and tell you whether it's worth opening the browser.
+
+One thing first: restarting doesn't rebuild the website. The frontend changes only appear if you ran npm run build in the Frontend folder after pasting the files.
+
+Part 1: Terminal checks on the VM
+
+cd /app/aitalentquestV3/aitalentquest-aks-fnb
+1. Is the server running?
+
+
+ss -ltnp | grep ':8000'
+You should see one line. If you see nothing, the backend didn't start; start it the way your team normally does and check its log for an error.
+
+2. Is the new backend code live?
+
+
+curl -s -w "\n%{http_code}\n" http://127.0.0.1:8000/api/auth/me
+New code: a short message like {"detail":"Not authenticated"} and the number 403 (or 401).
+Old code: a page of HTML and the number 200. That means the backend files weren't pasted or the server wasn't restarted.
+3. Does it reject a fake login?
+
+
+curl -s -w "\n%{http_code}\n" -H "Authorization: Bearer garbage" http://127.0.0.1:8000/api/auth/me
+You should see 401.
+
+4. Is the new website build in place, with no keys?
+
+
+grep -rlE "HgX7mlnpsg1ZKcIm|d331b280339e8593|AES-GCM" Frontend/dist; echo "--- above should be empty"; grep -l "/api/auth/me" Frontend/dist/assets/*.js
+Nothing should print above the --- line.
+One file name should print below it. If none does, the frontend wasn't rebuilt.
+5. Did the server accept the new key?
+
+
+grep -rl "legacy key derivation" app/logs/ 2>/dev/null | tail -3
+If today's log file is listed, the server is still using an old-style key, so the .env step didn't take effect. If nothing from today is listed, the new key is in use. The log folder may be somewhere else on your VM; skip this check if so.
+
+If all of these look right, move on to the browser.
+
+Part 2: Use the app in the browser
+Open the dev site (https://aitalentquest-v3-dev.hexagents.ai) in a new incognito window, so the browser doesn't use the old cached website.
+
+Before logging in, press F12, click the Network tab, and leave it open.
+
+Test A: staff login
+
+Sign in with Microsoft.
+You should land on your normal dashboard, with your name in the top bar.
+In the Network tab, find a request named me and click it. Under Response you should see your name and roles as readable text.
+If you have more than one role, the role switcher in the top bar should still be there, and switching should work.
+Test B: candidate login
+
+Log in as a test candidate with email and OTP.
+You should reach the candidate dashboard.
+The Network tab should show a me request here too.
+Test C: interview
+
+As the candidate, start a test interview.
+In the Network tab, click start_interview and look at the Response.
+join_url should be a readable web address, not a long jumble of letters.
+x_auth_timing should be a plain number, like "600".
+The voice call should connect and the timer should run.
+Refresh the page mid-interview. It should resume.
+If the interview has a coding round, check that it opens.
+Test D: staying logged in
+Stay logged in for a little over 10 minutes and click around. You should not be thrown back to the login page. This confirms the token refresh still works.
+
+If something goes wrong
+What you see	Likely cause
+Stuck on the loading screen after login, or "Authentication failed"	The backend is still old code (check 2 above), or it wasn't restarted
+Login works but the page looks unchanged and there is no me request	The frontend wasn't rebuilt, or the browser used a cached copy; use incognito
+Interview won't connect	Backend and frontend don't match: one was updated and the other wasn't
+The site doesn't load at all	The backend isn't running (check 1)
+If any check fails, send me the output of the terminal checks and what the me or start_interview response shows. Blur your na

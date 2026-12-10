@@ -1,8 +1,8 @@
-# Day 3 — Session Delivery Plan: Embeddings & RAG (Live Demos)
+# Day 4 — Session Delivery Plan: Tool Calling & MCP (Live Demos)
 
-> **Deck:** `Day 3 — Embeddings & RAG.pptx` (26 slides) · **Labs:** `day 3/labs/` · **Models:** `nomic-embed-text` (embeddings) + `qwen2.5:3b` (answers), local in Ollama on this VM.
-> This plan covers the **six LIVE DEMO slides: 7, 9, 13, 19, 22 and 23**. Present the other slides as usual; the timeline only gives them a time slot. All five labs are covered.
-> Every output quoted below is what **this VM** printed in rehearsal. Runs are deterministic, so expect the same live.
+> **Deck:** `Day 4 — Tool Calling & MCP.pptx` (25 slides) · **Labs:** `day 4/day04_tool_calling_mcp/labs/` · **Models:** `qwen2.5:3b` (Labs 1, 2, 4), `phi3.5` (Lab 3), `nomic-embed-text` (search inside the MCP server), all local in Ollama on this VM.
+> This plan covers the **live-demo slides: 9, 10, 11, 13, 22 and 23**. Slide 11 isn't labelled "LIVE DEMO", but it's where Lab 3 runs. Present the other slides as usual; the timeline only gives them a time slot. All four labs and the Claude Code client are covered.
+> Every output quoted below is what **this VM** printed in rehearsal (9–10 Dec 2026). Runs are deterministic, so expect the same live. Where the VM differs from a slide, the demo section says so and gives you a line to use.
 
 ---
 
@@ -10,405 +10,370 @@
 
 | ⏱️ Time | Slides | What happens | Minutes |
 |---|---|---|---|
-| 0:00–0:05 | 1–4 | Opening, recap, the one idea, agenda | 5 |
-| 0:05–0:12 | 5–6 | Embeddings concept, embedding space | 7 |
-| **0:12–0:20** | **7** | 🖥️ **LIVE DEMO: Lab 1, meaning beats shared words** | **8** |
-| 0:20–0:23 | 8 | How embeddings are trained (quote Lab 1's prefix result) | 3 |
-| **0:23–0:33** | **9** | 🖥️ **LIVE DEMO: Lab 1 + Lab 2, where embeddings fail** | **10** |
-| 0:33–0:40 | 10–11 | Vector search speed (quote Lab 2's timing), vector databases | 7 |
-| 0:40–0:45 | 12 | Hybrid search. **Start Lab 3 here** (it needs ~55 s) | 5 |
-| **0:45–0:53** | **13** | 🖥️ **LIVE DEMO: Lab 3, dense vs BM25 vs hybrid** | **8** |
-| 0:53–1:00 | 14–15 | Reranking (quote Lab 3's rerank table), citations | 7 |
-| 1:00–1:10 | — | ☕ **Break** | 10 |
-| 1:10–1:20 | 16–18 | The RAG pipeline, architecture, chunking | 10 |
-| **1:20–1:32** | **19** | 🖥️ **LIVE DEMO: Lab 4, DocuMind answers with citations** | **12** |
-| 1:32–1:36 | 20 | Follow-up rewriting (quote Lab 4's last experiment) | 4 |
-| 1:36–1:39 | 21 | Two places RAG fails | 3 |
-| **1:39–1:45** | **22** | 🖥️ **LIVE DEMO: Lab 5, which retriever wins** | **6** |
-| **1:45–1:52** | **23** | 🖥️ **LIVE DEMO: Lab 5, chunking strategies** | **7** |
-| 1:52–2:00 | 24–26 | RAG vs fine-tuning, the analogy, takeaways, Q&A | 8 |
+| 0:00–0:05 | 1–4 | Opening, the key fact, the one idea, agenda | 5 |
+| 0:05–0:15 | 5–8 | Why tools, the round trip, sequence diagram, a tool is JSON Schema. **Run Lab 1 at the end of slide 8** | 10 |
+| **0:15–0:24** | **9** | 🖥️ **LIVE DEMO: Lab 1, the round trip, every message visible** | **9** |
+| **0:24–0:29** | **10** | 🖥️ **LIVE DEMO: Lab 1, "Say hello to the new joiners"** | **5** |
+| **0:29–0:36** | **11** | 🖥️ **DEMO: Lab 3, tool calling built by hand (phi3.5)** | **7** |
+| 0:36–0:39 | 12 | Practitioner rules. **Start Lab 2 here** (it needs ~90 s) | 3 |
+| **0:39–0:49** | **13** | 🖥️ **LIVE DEMO: Lab 2, vague vs precise tool descriptions** | **10** |
+| 0:49–0:55 | 14–15 | Anatomy of a good description, tool design | 6 |
+| 0:55–1:05 | — | ☕ **Break** | 10 |
+| 1:05–1:23 | 16–19 | N×M problem, host/client/server, what a host does, the three primitives | 18 |
+| 1:23–1:33 | 20–21 | Build it: walk `documind_server.py`, the parameter-description lesson | 10 |
+| **1:33–1:45** | **22** | 🖥️ **LIVE DEMO: Lab 4, Client #1, our Python host + Ollama** | **12** |
+| **1:45–1:52** | **23** | 🖥️ **LIVE DEMO: Client #2, Claude Code on the same server** | **7** |
+| 1:52–1:57 | 24 | Security | 5 |
+| 1:57–2:00 | 25 | Takeaways, Day 5 teaser, Q&A | 3 |
 | | | **Total** | **120** |
 
-**Lab run times on this VM:** Lab 1 ≈ 1 s · Lab 2 ≈ 6 s · Lab 3 ≈ 55 s · Lab 4 ≈ 31 s · Lab 5 ≈ 11 s. Everything runs live, on the spot.
+**Lab run times on this VM:** Lab 1 ≈ 36 s · Lab 2 ≈ 93 s · Lab 3 ≈ 33 s · Lab 4 ≈ 40 s · Claude Code question ≈ 11 s.
 
-**Running late?** Take minutes from the non-demo slides first (8, 11, 15, 16, 18, 24). Never cut the demos on slides 9, 19 and 23; they carry the day's three biggest lessons.
+**Running late?** Take minutes from the non-demo slides first (14, 15, 17, 24). Never cut slides 9, 13 and 22/23; they carry the day's three big lessons.
 
 ---
 
-## 2. Before the session (15 minutes earlier)
+## 2. Before the session
 
+### ⚠️ Start Ollama first: the VM can reboot overnight
+On 10 Dec the VM rebooted, Ollama stopped, and every DocuMind search failed after 31 seconds. Ollama does **not** restart on its own. Always run:
 ```bash
 B=/app/aitalentquestV3/aitalentquest-aks-fnb/fbs-kscbnj
 $B/ollama/stop-ollama.sh
-OLLAMA_KEEP_ALIVE=3h $B/ollama/start-ollama.sh      # keeps both models in memory all session
+OLLAMA_KEEP_ALIVE=3h $B/ollama/start-ollama.sh      # keeps all three models in memory all session
 source $B/labs-env.sh
-cd "$B/day 3/labs"
-ollama run qwen2.5:3b "Say ready."
-python -u lab1_embeddings_basics.py > /dev/null && ollama ps     # both models listed = ready
+cd "$B/day 4/day04_tool_calling_mcp/labs"
+ollama run qwen2.5:3b "Say ready." && ollama run phi3.5 "Say ready." && ollama ps
 ```
-- **Don't delete `shared/.cache/`**: it holds the pre-computed embeddings, which is why every lab is instant.
-- Open in the editor: `shared/corpus/expense_policy.md`, `shared/rag.py`, `shared/golden_qa.json`, and the `day 3/backup_outputs/` folder (your safety net if a demo misbehaves).
-- Terminal font ≥ 18 pt. Type `python -u lab1` and press **Tab** to fill in filenames, so you can't mistype them.
+
+### Checklist
+- [ ] **Client #2 is already registered** in Claude Code as `documind` (done 10 Dec, tested: Tokyo $300 / $3,000 → department head, with citations). In the Claude Code panel, type `/mcp` and confirm **documind · connected**.
+- [ ] Open in the editor: `labs/mcp_server/documind_server.py` (slides 20–22) and `day 4/backup_outputs/` (your safety net).
+- [ ] Fill in **slide 1**: `[Presenter name] · [Date]`.
+- [ ] **MCP Inspector (optional demo): skip it.** It needs Node.js 22+, and this VM has v18.
+- [ ] Terminal font ≥ 18 pt. Type `python -u lab1` and press **Tab** to fill in filenames, so you can't mistype them.
 
 ### Say this once, at the first demo
-> "Everything you'll see today is one of two moves. Either we **turn text into numbers and look for the closest ones** (that's search), or we **take the best search results, paste them into a prompt, and ask the model** (that's generation). RAG is just those two moves joined together. And there's no framework hiding anything: the whole engine is about 250 lines of plain Python in `shared/rag.py`."
+> "Today's whole session hangs on one fact, the one on slide 2: **the model never runs anything.** It writes a little note saying 'please call this function with these arguments', and **our code** decides whether to run it, runs it, and hands back the result. Every demo today is that same loop: the model asks, our code executes, the result goes back. Watch for the line that says **'APP executed it'**: that's our code doing the work, never the model."
 
 ---
 
-## 3. 🖼️ Slide 7 — LIVE DEMO: "Meaning beats shared words" (0:12–0:20 · 8 min)
-**Lab 1, Experiments 1 and 2**
+## 3. 🖼️ Slide 9 — LIVE DEMO: "The round trip: every message, visible" (0:15–0:24 · 9 min)
+**Lab 1, Experiments 1, 2, 4 and 5**
+
+### Start it at the end of slide 8
+Slide 8 says "a tool is JSON Schema plus words". Prove it by running Lab 1 now; its first experiment prints exactly that.
+```bash
+python -u lab1_function_calling.py
+```
+(About 36 seconds. Experiment 1 prints instantly.)
+
+> "Here's a real tool definition, straight from our code:"
+```text
+"name": "get_leave_balance",
+"description": "Get an employee's CURRENT remaining leave: annual_left, sick_left and carried_over (all in days).
+   Use when someone asks how many leave/vacation/sick days they or a colleague have left. For leave RULES use search...",
+"parameters": { ... "employee_id": { "type": "string", "description": "Employee ID: the letter E followed by 4 digits, e.g. 'E1042'" } }
+```
+> "That's all a tool is: a **name**, a **description in plain English**, and a **JSON Schema** for the arguments. Remember Day 2, when we looked inside the chat template and found a '# Tools' section? This text gets pasted in there. The model never sees our Python function. It only sees these words."
+
+### Set up slide 9
+> "Now the round trip. Lab 1 has a small loop, about fifteen lines. It sends the model the question plus the tool definitions. If the model replies with a tool call, **our script** runs the function, adds the result to the conversation as a 'tool' message, and calls the model again. It keeps going until the model gives a normal answer, with a limit of five rounds so it can't loop forever."
+> "First question: *'I'm E1042. How many annual leave days do I have left, and how many will remain if I take 3 days next week?'* We offer it two tools, `get_leave_balance` and `calculator`. Before I scroll: which tools do you think it'll call, and in what order?"
+
+### Experiment 2: the round trip
+```text
+[round 1] MODEL asks for: get_leave_balance({"employee_id": "E1042"})
+           APP executed it -> {"employee_id": "E1042", "name": "Priya Nair", "annual_left": 11, "sick_left": 9, "carried_over": 2}
+[round 2] MODEL -> final answer:
+  You, E1042, have 11 annual leave days left. If you take 3 days next week, you will have 8 annual leave days remaining.
+```
+> "Round one: the model didn't answer. It **asked**: 'please call get_leave_balance with E1042'. That's the sticky note from slide 2.
+> Then this line, **'APP executed it'**. That's our Python code running the function and getting Priya's real data: 11 annual days left.
+> Round two: we sent that result back, and now the model answers: 11 left, 8 after next week. Correct.
+> One detail worth noticing: we offered a calculator, and it did 11 minus 3 in its head instead. Fine here, but on Day 1 we saw models get arithmetic wrong, so for anything that matters you'd want it to use the tool."
+
+### Experiment 5: parallel calls
+> "Next: *'Compare the annual leave left for E1042 and E2077.'* Two people. Will it ask one at a time, or both at once?"
+```text
+[round 1] MODEL asks for: get_leave_balance({"employee_id": "E1042"})
+[round 1] MODEL asks for: get_leave_balance({"employee_id": "E2077"})
+[round 2] MODEL -> final answer: ... Priya Nair ... 11 days ... Sofia Lindqvist ... 20 days ... E2077 has more annual leave left
+```
+> "Both calls arrive in **round one**, in the same reply. That's a **parallel tool call**: the model saw two independent lookups and asked for both at once. Our app ran both, and the model compared them: 11 versus 20. Fewer round trips means a faster answer."
+
+### Experiment 4: multi-step (⚠️ differs from the slide)
+> "Last one: *'How many sick days does Sofia have left?'* Notice we only give a **name**, not an ID. We offer `find_employee` and `get_leave_balance`. A good run should chain them: look up Sofia, get her ID, then get her balance."
+```text
+[round 1] MODEL -> final answer:
+  To find out how many sick days Sofia has left, we first need to know her employee ID. Could you please provide her employee ID?
+  If you only know her name, I can find her ID for you.
+```
+⚠️ The slide shows the ideal chain (`find_employee("Sofia")` → `get_leave_balance("E2077")` → 12). **On this VM the model didn't call any tool**; it asked the user for the ID. Use it:
+> "The slide shows a run where it chained the two tools perfectly. Today it **asked me for her ID** instead, even though it had a tool that finds IDs, and it even says 'I can find her ID for you'! A small 3-billion-parameter model doesn't always plan two steps ahead. Two things fix this: a system prompt that says 'never ask the user for something a tool can look up', and a stronger model. You'll see the first fix in action in Lab 4 later today, where it chains these exact two tools correctly."
+
+### Important things to cover
+- A tool = **name + description + JSON Schema**, pasted into the prompt. The model never sees the code.
+- The loop: model **requests** → app **executes** ("APP executed it") → result goes back as a tool message → model answers.
+- **Parallel calls:** two independent lookups in one turn.
+- **Multi-step** needs planning; small models sometimes ask the user instead (today's run).
+- Every call passes through our code, so that's where permissions, validation and logging live.
+
+➡️ **Bridge to slide 10:** "So the model can use tools when it should. But what happens when it *shouldn't*?"
+
+---
+
+## 4. 🖼️ Slide 10 — LIVE DEMO: "Say hello to the new joiners" (0:24–0:29 · 5 min)
+**Lab 1, Experiment 3** (already printed; scroll)
 
 ### Set it up
-> "On the last slide I said an embedding turns text into coordinates. Let's see it for real. Lab 1 talks to our **embedding model**, `nomic-embed-text`. Notice it's a different model from the chatbot: it doesn't write anything, it just turns text into a list of numbers."
+> "Here's a question that needs **no tool at all**: *'Say hello to the new joiners in one friendly sentence.'* It's pure chit-chat. But we still offer the same two tools, the leave balance and the calculator, because in a real app the tools are always sitting there. What should a sensible assistant do? Just say hello, right? Let's see."
 
-▶️ **Run:**
-```bash
-python -u lab1_embeddings_basics.py
-```
-It finishes in about a second. Scroll up to **EXPERIMENT 1**.
-
-### Experiment 1: what an embedding looks like
-> "Before I show you, a quick guess: how many numbers do you think it takes to describe one sentence? Ten? A hundred?"
-
-Point at the line:
+### Walk the output
 ```text
-model=nomic-embed-text  dimensions=768  first 8 numbers=[0.014, 0.01, -0.192, -0.014, ...]
+USER: Say hello to the new joiners in one friendly sentence.
+[round 1] MODEL asks for: get_leave_balance({"employee_id": "E1234"})
+           APP executed it -> {"error": "Unknown employee_id 'E1234'. IDs look like 'E1042'. Use find_employee to look one up."}
+[round 2] MODEL -> final answer:
+  It seems there was an issue with the employee ID provided. ... Could you please provide the correct employee ID for the new joiner you'd like me to greet?
 ```
-> "**768 numbers.** And it's always 768, whether you give it three words or a whole paragraph. These are the numbers you saw on slide 5. Now, here's the important part: none of these numbers means anything by itself. Number three isn't 'the holiday dimension'. The only thing that matters is how **close** two of these lists are to each other. Texts that mean similar things land close together. So let's test that."
+> "Look at round one. To say hello, it decided to check someone's **leave balance**, and it **invented an employee ID**, E1234, that doesn't exist. Our tool replied with an error: 'unknown ID, IDs look like E1042'. And then, instead of just saying hello, it apologised and asked for the new joiner's employee ID… so it can greet them." (Pause for the laugh.)
+> "We call this being **tool-happy**. Small models see tools on the table and feel they have to use one."
 
-### Experiment 2: the similarity matrix
-> "We take five sentences. The first one is a question an employee might ask: *'How many vacation days do I get per year?'* The second is the actual answer from our leave policy: *'Employees receive 24 days of paid annual leave.'* Now look closely at those two. They share almost **no words**. The question says 'vacation' and 'days per year'; the answer says 'annual leave'. A keyword search would struggle to match them.
-> The third sentence is a near miss on purpose: *'Sick leave requires a medical certificate after 3 days'*. Same topic, wrong answer. And the last two are robot facts that have nothing to do with holidays: payload and battery life.
-> We turn all five into vectors and compare every pair using **cosine similarity**. Think of it as a closeness score: 1 means 'pointing in exactly the same direction', and close to 0 means 'unrelated'. For comparison, we also count **word overlap**: what fraction of the words two sentences share."
+⚠️ **The slide shows a different, equally silly run:** the model called `calculator("3 + 2")` and announced *"5 new members!"*. Say:
+> "On the slide's run it was even better: it called the calculator to work out 3 plus 2, then announced 'we have 5 new members!', a number it made up to justify a pointless tool call. Different run, same disease."
 
-> "So, the question and the real answer share almost no words. Do you think they'll still come out as the closest pair?"
-
-Point at the matrix, then the **S0 row**:
-```text
-        S0    S1    S2    S3    S4
-S0     1.00  0.62  0.49  0.31  0.38   How many vacation days do I get per year?
-S0 vs S1: word overlap (Jaccard) = 0.06, cosine = 0.62
-S0 vs S2: word overlap (Jaccard) = 0.06, cosine = 0.49
-```
-> "Read along the top row: that's the question compared with everything else. The actual answer, S1, scores **0.62**, the highest. The robot sentences are way down at 0.31 and 0.38. And now the line underneath: word overlap between the question and the answer is **0.06**, almost nothing in common, yet the cosine is 0.62. **The model has learned that 'vacation days' and 'annual leave' mean the same thing.** That's the whole point of embeddings: we can search by meaning, not by matching words."
-
-Then turn to the warning:
-> "But I don't want you to walk away thinking this is magic. Look at sick leave: **0.49**. That's pretty close too, and it has exactly the same word overlap as the right answer. Sick leave is the right *topic* but the wrong *answer*. **Similar is not the same as relevant.** Keep that in your head, because in two slides it's going to bite us."
+### Land the lesson
+> "Notice two good things in our run, though. First, the invented ID didn't break anything: our tool returned a **helpful error** instead of crashing, and that's a design rule we'll see on slide 12. Second, look at the fixes on the slide: **say when NOT to use a tool** in its description, **offer only the tools relevant** to the request, use **tool_choice = none** for chit-chat, and **test tool selection**. That last one is exactly what Lab 2 does in a few minutes."
 
 ### Important things to cover
-- An embedding is a fixed-length list of numbers (768 here). Only distances between vectors matter.
-- Cosine similarity: 1 = same direction, around 0 = unrelated.
-- **The win:** 0.06 word overlap, 0.62 cosine → meaning beats keywords.
-- **The warning:** sick leave at 0.49 → similar topic ≠ right answer.
+- A no-tool request, yet the model called a tool anyway, with an **invented ID**: tool-happy.
+- Errors are results: the helpful error message kept the loop alive.
+- Fixes: when-not-to-use lines, offer fewer tools, `tool_choice = none`, measure selection.
 
-➡️ **Bridge to slide 8:** "So how does a model *learn* that vacation and annual leave belong together? That's training."
-
-> **On slide 8 (not a demo slide),** quote Experiment 5 from the same output: "Our model was trained with little labels in front of the text, `search_query:` and `search_document:`. When we add them, the right passage's score goes from **0.63 to 0.71**. Free accuracy, just by reading the model card."
+➡️ **Bridge to slide 11:** "Here's a question people always ask: what if a model has **no** tool support at all? Can we still give it tools?"
 
 ---
 
-## 4. 🖼️ Slide 9 — LIVE DEMO: "Topic, not logic" (0:23–0:33 · 10 min)
-**Lab 1, Experiments 3 and 4 → then Lab 2 (build the index and search it)**
+## 5. 🖼️ Slide 11 — DEMO: "Tool calling, built from Day 2 parts" (0:29–0:36 · 7 min)
+**Lab 3** (phi3.5, no native tool support)
 
-This slide has three boxes, and each one is a failure we're going to see live. The first two come from Lab 1, which is already on screen. The third is the first real search over our documents, so it's the perfect moment to run Lab 2.
+### Set it up
+> "Not every model supports tool calling. This one, **phi3.5** from Microsoft, has no tool support in Ollama: if you ask Ollama what it can do, it only says 'completion'. So let's build tool calling ourselves, using only things we learned on Day 2. Three parts, and they're the three boxes on the slide:
+> One, **tools as text**: we list the tools in the system prompt, in plain English. That's exactly what a chat template does behind the scenes.
+> Two, **a JSON schema**: we force every reply into one shape, an `action` (either 'call_tool' or 'final_answer'), the `tool` name, its `arguments`, and an `answer`. That's Day 2's constrained decoding: the model physically can't reply in any other format.
+> Three, **a loop**: read the JSON; if it says 'call_tool', our code runs the tool and sends the result back as a message starting with 'TOOL_RESULT'; repeat until it says 'final_answer'."
 
-### Box 1: negation (Lab 1, Experiment 3)
-> "Here's a fun one. Two phrases with **opposite** meanings: *'Expenses that require a receipt'* and *'Expenses that do **not** require a receipt'*. If the model really understood meaning, these should be far apart: one is the rule, the other is the exception. What score would you expect? Low? Maybe even negative?"
-
-Point at:
-```text
-cosine('Expenses that require a receipt', 'Expenses that do not require a receipt') = 0.901
-```
-> "**0.90.** Almost identical. That's *higher* than the vacation and annual-leave pair, which actually meant the same thing. The model sees 'expenses', 'receipt', 'require' and decides it's the same topic. The little word 'not' barely registers. And this is why I say **embeddings capture topic, not logic.**"
-
-(Pause; this usually gets a reaction.)
-
-### Box 2: exact identifiers (Lab 1, Experiment 4)
-> "Second weakness. We have three lines from an incident policy: a definition of **SEV1**, a definition of **SEV3**, and a general sentence about severity levels. Someone asks *'What is SEV1?'*. SEV1 and SEV3 differ by a single character, but they mean very different things. SEV1 means 'wake someone up now', and SEV3 means 'put it in the backlog'."
-
-Point at:
-```text
-  0.770  SEV1: customer-facing outage or data loss. Page immediately.
-  0.663  SEV3: minor bug with no customer impact. Ticket in backlog.
-  0.428  Incidents are classified by severity and response urgency.
-```
-> "It did pick SEV1 first, good. But only **0.77 against 0.66**. Barely separated. Add a few more codes, or slightly noisier text, and it could easily pick the wrong one. Error codes, product SKUs, invoice numbers, people's names: embeddings are genuinely weak at all of these. Keep that in mind, because in a few minutes keyword search is going to fix it."
-
-### Box 3: similar ≠ relevant (Lab 2: our first real search)
-> "So far we've compared hand-picked sentences. Now let's search our **real knowledge base**: the 7 Lumen Robotics documents. That's Lab 2."
+> "Question: *'I'm employee E1042. If I take 4 days off, how many annual leave days will I have left?'* Will a model with no tool training manage it?"
 
 ▶️ **Run:**
 ```bash
-python -u lab2_vector_search.py
+python -u lab3_tool_calling_from_scratch.py
 ```
-(About 6 seconds.)
+(About 33 seconds.)
 
-**Walk through how the index is built** (Experiments 1 and 2):
-> "First, the documents get cut into **chunks**: one chunk per section of each document. Look at this one:"
+### Walk the output (it matches the slide)
 ```text
-[expense_policy#1]  title='Expense Policy'  section='General principles'
-Expense Policy > General principles
-Spend company money as if it were your own. ...
+USER: I'm employee E1042. If I take 4 days off, how many annual leave days will I have left?
+  step 1: get_leave_balance({"employee_id": "E1042"}) -> {"employee_id": "E1042", "name": "Priya Nair", "annual_left": 11, ...}
+  step 2: FINAL -> If Priya Nair takes 4 days off, she will have 7 annual leave days left. (11 annual leave days - 4 days taken = 7 ...)
+USER: What's today's date?
+  step 1: get_today({}) -> 2026-12-09
+  step 2: FINAL -> Today's date is December 9, 2026.
 ```
-> "Two things to notice. Every chunk gets an **ID**, `expense_policy#1`, and we'll use these IDs for citations later. And every chunk keeps a little **header** saying where it came from: *'Expense Policy > General principles'*. That header is embedded along with the text, so even a chunk that only says 'economy class under 6 hours' can still be found as part of the *travel* policy."
-```text
-[rag] index ready: 45 chunks from 7 documents
-vectors matrix shape = (45, 768)
-```
-> "Seven documents become **45 chunks**, and each chunk becomes 768 numbers. That's our entire search index: a table of 45 rows by 768 columns. Tiny. Now let's ask it a question."
+> "Step one: our JSON came back saying 'call_tool, get_leave_balance, E1042'. Our loop ran it: 11 days. Step two: 'final_answer: 7 days left', and it even showed its working, 11 minus 4. Correct.
+> Second question: today's date. A model has no clock: its knowledge stopped at training time. So it called `get_today`, and our code gave it the real date."
 
-**The search itself** (Experiment 3):
-> "Remember slide 6, with the sketch where 'vacation days' landed nearest to sick leave? Here it is for real. The question is *'How many vacation days do I get?'*"
-```text
-Q: How many vacation days do I get?
-   0.692  [leave_policy#2]  Sick leave: Employees receive 12 days of paid sick leave ...
-   0.671  [remote_work_policy#4]  Working from abroad: ...
-   0.665  [leave_policy#1]  Annual leave: Full-time employees receive 24 days of paid annual leave ...
-```
-> "The number one result is **sick leave**. Number two is a chunk about working from abroad. The actual answer, annual leave, only comes **third**. All three scores are close, and the wrong one won. That's the third box on the slide: **similar is not the same as relevant.** Retrieval can be wrong, and if it hands the model the wrong chunk, the model gives the wrong answer however clever it is."
+### Land the lesson
+> "So **function calling is just structured output, plus a convention, plus a loop.** No magic. What 'native' tool support adds is reliability: the model has been trained on a dedicated tool-call format, and the server parses it for you. That's why **'supports tool calling'** is something to check when you choose a model."
 
-Briefly show the other two queries:
-> "The stolen laptop question works nicely: the security policy's devices section comes first. But look at the freezer question: *'can the robot work in a freezer warehouse?'*. The answer is in the product FAQ, *'operating temperature 0 °C to 40 °C'*, and it isn't in the top three at all. The model never connected 'freezer' with '0 degrees'. That's what we call a **semantic gap**."
-
-### Wrap the slide
-> "So three failures: opposite meanings that look the same, codes that look the same, and a similar topic beating the right answer. **These three gaps are exactly why the next hour exists**: keyword search, reranking, and measuring."
+(Behind-the-scenes note, only if asked: on this VM, phi3.5 needed a small template fix in Ollama before JSON-constrained output worked. It's an Ollama quirk with Phi's template, already fixed, and nothing to show live.)
 
 ### Important things to cover
-- Negation **0.90**: embeddings capture topic, not logic.
-- Exact IDs **0.77 vs 0.66**: weak on codes, SKUs and names; BM25 will fix this.
-- Chunking: 7 docs → **45 chunks**, each with an **ID** (for citations) and a **header** (for context).
-- "Vacation days" → **sick leave first, annual leave only third**. Retrieval is fallible.
-- Freezer → temperature not found: a semantic gap.
+- phi3.5 has **no native tool support**, yet it works with: tools as text + a JSON schema + a loop.
+- Leave question → `get_leave_balance` → **11 − 4 = 7**. Date question → `get_today`.
+- Function calling = structured output + convention + loop; native support adds reliability.
+- Tool-calling capability is a model-selection criterion.
 
-⚠️ **Small difference from the slide:** the slide says sick leave (0.692) was "just ahead of annual leave (0.664)". Live, a working-abroad chunk sits in between, so annual leave is third. Just say: "Live it's even worse: the right answer is only third."
-
-> **On slide 10 (not a demo slide),** quote Lab 2's last experiment (already on screen): "We timed brute-force search over 10,000, 100,000 and 300,000 random vectors: **3.6, 5.7 and 16.9 milliseconds** on this server." The slide shows 2.6 / 25 / 71 ms from a laptop; this VM is faster. Make the point with the memory column instead: "300,000 vectors already take almost **1 GB of RAM**. A hundred million would need hundreds of gigabytes and seconds per query. That's why approximate indexes like HNSW exist, and why for our 45 chunks plain numpy is perfect."
-
-➡️ **Bridge to slide 10:** "Searching 45 chunks is instant. What happens at millions?"
+➡️ **Bridge to slide 12:** "Before we measure how much the *wording* of a tool matters, four rules for running tools in production." *(Start Lab 2 now; it takes about 90 seconds.)*
 
 ---
 
-## 5. 🖼️ Slide 13 — LIVE DEMO: "A strong default, not magic" (0:45–0:53 · 8 min)
-**Lab 3, Experiments 1 and 2** (start the lab on slide 12)
+## 6. 🖼️ Slide 13 — LIVE DEMO: "Same functions, better words" (0:39–0:49 · 10 min)
+**Lab 2** (start it during slide 12)
 
 ### Start it on slide 12
-While you explain the two librarians on slide 12, run it. It takes about 55 seconds, because its last part calls the LLM.
 ```bash
-python -u lab3_hybrid_and_rerank.py
+python -u lab2_tool_descriptions.py
 ```
-The first experiment prints instantly, so you can finish slide 12 with it:
-> "Let me show you the merge formula from the slide with simple made-up lists. The meaning librarian returns A, B, C, D. The keyword librarian returns C, E, A, F. Each document gets one over sixty-plus-its-rank from each list, and we add them up."
-```text
-  A: 0.03227   (dense rank 1, bm25 rank 3)
-  C: 0.03227   (dense rank 3, bm25 rank 1)
-  B: 0.01613   (dense rank 2, bm25 rank -)
-```
-> "A and C come out on top, because **both** librarians found them. B was second for the meaning librarian, but the keyword librarian never mentioned it, so it drops. And notice we only used **ranks**, never scores. That's the beauty of it: a cosine of 0.7 and a keyword score of 12 never have to be compared."
+(About 93 seconds. It prints both results at the end.)
 
-### Slide 13: set it up
-> "Now the real test, on our documents. We picked five questions, and each one is designed to favour one librarian or the other.
-> Two of them contain **exact codes**: *'What is a SEV2?'* and *'Does Atlas meet ISO 3691-4?'*. That should be the keyword librarian's home turf.
-> Two are **paraphrases**: *'how long until I get my money back after a work trip'*, where the document actually says 'reimbursed within 10 business days', with no shared keywords; and *'I'm going to be off sick for a week, what paperwork do I need?'*.
-> And one mixes both: *'Who signs off on spending $3,000?'*
-> For every question we run all three searches (meaning only, keywords only, and hybrid) and report **where the correct chunk landed** in the top 5. Number 1 is perfect; 'miss' means it didn't make the top 5 at all.
-> Hybrid uses both librarians, so here's my question: can hybrid ever do *worse* than one of them alone?"
+### Set it up
+> "Here's an experiment I love, because it isolates one thing. We have **five tools**: search the policies, search the product docs, look up a leave balance, create a helpdesk ticket, and a calculator. We define them **twice**, and the functions behind them are identical. The *only* difference is the words.
+> The **vague** version uses names like `search`, `search2`, `lookup`, `make` and `calc`, with descriptions like *'Search.'*, *'Look up data for a person.'*, *'Make a thing.'*. You've all seen code like this.
+> The **precise** version uses names like `search_policies`, `search_product_docs`, `get_leave_balance`, `create_ticket`. And each description says **what it covers**, **when to use it**, **when NOT to use it and what to use instead**, the **format of each argument** with an example, and any **side effects**: *'Open a REAL helpdesk ticket.'*
+> Then we send **12 requests**, things like 'what's the hotel limit in London', 'how much weight can Atlas carry', 'my laptop fan is loud, open a ticket', and one that needs no tool at all: *'Thanks, that's all for today!'* We don't run anything. We only check **which tool the model picks first**, or whether it correctly picks none."
+
+> "Same model, same functions, only the words change. How big a difference do you expect? Two more right? Five?"
 
 ### Walk the output
-Scroll to **EXPERIMENT 2**. It matches the slide exactly:
 ```text
-query                                                 dense   bm25  hybrid
-What is a SEV2?                                          #1     #2      #1
-Does Atlas meet ISO 3691-4?                              #1     #1      #1
-how long until I get my money back after a work trip     #3   miss    miss
-I'm going to be off sick for a week, what paperwork...   #1     #1      #1
-Who signs off on spending $3,000?                        #1     #2      #1
+VAGUE: 5/12 correct
+   ✗ How many days of annual leave can I carry over?    -> (no tool)
+   ✗ What's the hotel limit in London?                  -> (no tool)
+   ✗ Is MFA mandatory for all systems?                  -> (no tool)
+   ✓ How much weight can Atlas carry?                   -> search2
+   ...
+PRECISE: 11/12 correct
+   ✓ How many days of annual leave can I carry over?    -> search_policies
+   ✗ What's the hotel limit in London?                  -> (no tool)
+   ✓ Is MFA mandatory for all systems?                  -> search_policies
+   ✓ How much weight can Atlas carry?                   -> search_product_docs
+   ...
 ```
-> "Let's read it row by row. SEV2: hybrid gets it first. ISO standard: everyone gets it. Sick paperwork: everyone. Three thousand dollars: hybrid first. So on **four out of five**, hybrid matched or beat both. Great.
-> Now look at row three, the money-back question. The meaning librarian found it, at **#3**. The keyword librarian **missed** completely: there are no shared words, so it returned junk. And when we merged the two lists, **the keyword junk pushed the good result out of the top five.** Hybrid missed too.
-> So yes, hybrid can lose. **It's a strong default, and it's what most production systems use, but it isn't magic.** And honestly, this is my favourite result of the day, because our own data contradicts the simple story. The only way to know what works on *your* questions is to measure on your questions, which is exactly what we'll do in Lab 5."
+> "With vague tools, **5 out of 12**. And look at *how* it fails: mostly '**no tool**' at all. Seven of the twelve requests got no tool call. When the drawer labels say 'search' and 'search2', the model can't tell which drawer holds what, so it gives up and tries to answer from memory, which is exactly how you get hallucinations.
+> With precise descriptions, **11 out of 12**. Same model, same functions. We changed **words**, and accuracy more than doubled. **A tool description is a prompt**: a prompt for one decision, 'which tool, if any?'"
+
+⚠️ **The slide shows 3/12 → 9/12** from an earlier run. Say:
+> "The slide shows 3 to 9 from our earlier run; today it's 5 to 11. Different numbers, same story: a jump of six requests, just from words."
+
+Then the remaining miss:
+> "And there's still one wrong with the precise set: *'What's the hotel limit in London?'* → no tool. That's a policy question, and the policy tool's description even mentions 'allowances'. The model didn't connect 'hotel limit' to 'expense policy'. **Even good descriptions need testing.** The fix would be one more phrase in the description, like 'travel and hotel limits', then re-run and check nothing else broke. That's the Day 2 prompt loop, applied to tools."
+
+(On the slide's run, "carry over" and "MFA" were also wrong with the precise set; today they're right. If anyone compares: "small models vary run to run, which is why you measure on a set of requests, not one.")
 
 ### Important things to cover
-- BM25 = keyword search, strong on codes, numbers and names; dense = meaning, strong on paraphrases.
-- RRF merges by **rank only**; documents both retrievers find rise to the top.
-- Hybrid matched or beat both on **4 of 5**.
-- **The money-back paraphrase:** dense #3, BM25 miss, **hybrid miss**. Noise from one retriever can drown the other.
-- Lesson: hybrid is the default, but measure on your own queries.
+- Same 5 functions, 12 requests; **only names and descriptions** change.
+- Vague **5/12**, failing mostly by calling **no tool**. Precise **11/12**.
+- What precise descriptions add: what it covers, when/when not (and the alternative), argument formats with examples, side effects.
+- One remaining miss (London hotel): **test descriptions like prompts**.
 
-> **On slide 14 (not a demo slide),** quote Experiment 3 from the same output: "We then retrieved 10 candidates and asked qwen to re-order them. The money-back question jumped from **#10 to #2**: reading the question and passage together, the model saw that 'reimbursed' answers 'money back'."
-> ⚠️ The slide says the $3,000 question fell **#1 → #10**. On this VM it **stayed at #1**, although the text the lab prints underneath still mentions a demotion. Say: "On the slide's run, this same reranker took a correct #1 and dropped it to #10. Today it behaved. That's exactly the problem: a small general model is inconsistent, so in production use a dedicated reranker and measure it."
-
-➡️ **Bridge to slide 14:** "Can we rescue that money-back question? Let's get a second opinion."
+➡️ **Bridge to slide 14:** "So what exactly makes a good description? Let's label the drawers properly."
 
 ---
 
-## 6. 🖼️ Slide 19 — LIVE DEMO: "Cited answers, and two kinds of 'no'" (1:20–1:32 · 12 min)
-**Lab 4, Experiments 1–3**
+## 7. 🖼️ Slide 22 — LIVE DEMO: "Client #1: our Python host + Ollama" (1:33–1:45 · 12 min)
+**Lab 4**
 
 ### Set it up
-> "We've built every piece separately. Now let's run **the whole pipeline**, the online lane from slide 17, end to end. That's DocuMind version 3. For every question it does four things: it runs hybrid search and takes the **top four chunks**; it puts those chunks into the prompt, each wrapped in a tag with its ID; it asks qwen to answer; and then, the part I like most, it **checks every citation** in the answer against the chunks it actually retrieved. If the model cites something we never gave it, we'll catch it."
+> "On slides 20 and 21 we read the DocuMind MCP server: four tools, two resources, two prompts, all in one Python file. Now let's **use** it. Lab 4 is our own little MCP **host**, about a hundred lines, and here's the key point: **it knows nothing about DocuMind.** No tool names, no document names, nothing hard-coded. It does exactly the six steps from slide 18: launch the server, **discover** what it offers, **convert** the tools into the format our model understands, let the model **decide**, forward each **call** to the server, and feed the **result** back."
+> "The server runs as a little background process, and the two talk over stdin and stdout. That's the **stdio** transport, which is why the server must never print to stdout."
 
 ▶️ **Run:**
 ```bash
-python -u lab4_rag_pipeline.py
+python -u lab4_mcp_client_ollama.py
 ```
-(About 30 seconds.)
+(About 40 seconds. It prints four steps.)
 
-### Experiment 1: what the model actually receives
-Scroll to **EXPERIMENT 1**. Show this first; it demystifies everything:
+### Step 1: discovery
 ```text
-SYSTEM: You answer questions from Lumen Robotics employees using ONLY the provided documents. After each fact, cite the id ...
-USER:
-<documents>
-<doc id="expense_policy#3">
-Expense Policy > Approval thresholds
-| Up to $500 | Your direct manager |
-| $500 – $5,000 | Department head |
-...
-</documents>
-Question: Who approves a $3,000 expense?
+  TOOL     search_documents     {'read_only_hint': True, 'open_world_hint': False}
+  TOOL     find_employee        {'read_only_hint': True, 'open_world_hint': False}
+  TOOL     get_leave_balance    {'read_only_hint': True, 'open_world_hint': False}
+  TOOL     create_ticket        {'read_only_hint': False, 'destructive_hint': False, 'idempotent_hint': False}
+  RESOURCE docs://index
+  RESOURCE TEMPLATE docs://{doc_id}
+  PROMPT   policy_answer        args=['question']
+  PROMPT   onboarding_checklist args=['name', 'start_date']
 ```
-> "This is RAG with the lid taken off. First the system prompt: *answer using ONLY these documents, cite the ID after every fact, and if the answer isn't there, say exactly 'I couldn't find that in the documents'*. Then the **retrieved chunks**, each with its ID. And the **question comes last**: that's the ordering we learned on Day 2.
-> The model doesn't *know* our expense policy. It was never trained on it. We just put the right page in front of it at the moment it needs it. **That's the open-book exam.** And keep that word 'ONLY' in mind; it's going to matter in two minutes."
+> "The host asked the server: 'what have you got?', and got back **4 tools, 2 resources, 2 prompts**. Look at the hints next to each tool: three are marked **read-only**, and `create_ticket` is marked **not read-only**: it changes things in the real world. Those are hints the server gives the host, so the host can decide what needs a human's confirmation."
 
-### Experiment 2: questions the documents can answer
-> "Three questions it should be able to answer. Watch two things: is the answer right, and does it cite the right source?"
+### Step 2: a resource (no model involved)
+> "Next it reads `docs://index`, a list of all seven documents, and then a whole document, the remote-work policy. Notice: **no model decision here.** A resource is something the *app* or the *user* chooses to attach, like attaching a file to an email. That's the difference from a tool, which the *model* decides to call. It's the controller column on slide 19."
+
+### Step 3: tools through the server
+> "Now the model gets to use the tools. And look at this line:"
 ```text
-Q: Who approves a $3,000 expense?
-A: Department head approves a $3,000 expense. [expense_policy#3]
-   citations: ['expense_policy#3']  (all valid)
-Q: I lost my laptop on the train, what should I do and how quickly?
-A: You should report the lost or stolen device within 1 hour. [security_policy#2]
-Q: Can the Atlas robot carry a 200 kg pallet?
-A: No, the maximum payload is only up to 150 kg [atlas_product_faq#2].
+What the model sees for search_documents:
+  {"type": "object", "properties": {"query": {"description": "A focused search query, e.g. 'hotel limit Tokyo' ...
 ```
-> "Three out of three. The right fact, the right source in square brackets, and **'all valid'**: every ID it cited is one we actually retrieved. No invented sources, which is the Day 1 fake-paper problem, solved and *checked automatically*.
-> And look at the robot question. The document only says 'payload up to 150 kg'. Nobody wrote '200 kg is too much'. The model put the fact next to the question and **reasoned** its way to 'No'. That's what LLMs are good at: reasoning over what's in front of them."
+> "That parameter description is the fix from slide 21: without it, the model asked the user for an ID instead of searching. **Your type hints are your prompt.**"
+> "Also notice what's **not** offered: the host **hid `create_ticket`** from the model. The server offers it; our host decided this conversation is read-only. **The host decides which tools the model gets.**"
 
-### Experiment 3: two kinds of "no"
-> "Now two harder ones. First: *'Which dental insurance provider does Lumen use?'*. That isn't in any of our seven documents. And second: *'What's the hotel limit in Paris?'*. Think back to the start of the session, when I showed you the expense policy. Is the Paris answer in there? What should the bot say?"
-
-(Let a few people answer; some will remember the $220 / $300 rule.)
+**The Priya question (it matches the slide):**
 ```text
-Q: Which dental insurance provider does Lumen use?
-A: I couldn't find that in the documents.
-Q: What's the hotel limit in Paris?
-   retrieved: ['expense_policy#4', ...]
-A: I couldn't find that in the documents.
+USER: How many annual leave days does Priya have left?
+   -> tools/call find_employee({"name_query": "Priya"})
+   -> tools/call get_leave_balance({"employee_id": "{{employee_id}}"})
+   -> tools/call get_leave_balance({"employee_id": "E1042"})
+DOCUMIND: Priya Nair has 11 annual leave days left.
 ```
-> "Dental: **'I couldn't find that'**. Perfect. It's not in the corpus, and instead of making up an insurance company, it admitted it. That's exactly the behaviour we wanted.
-> Paris: it *also* said it couldn't find it, **and that's wrong.** Look at what was retrieved: `expense_policy#4`, the travel section. The answer was sitting right there in the prompt. The policy says $220 a night, or $300 in high-cost cities, and lists them: London, New York, San Francisco, Tokyo, Zurich. **Paris isn't on the list, so the answer is $220.** The model needed one tiny step of reasoning, 'Paris isn't listed, so the standard rate applies', and our strict 'use ONLY the documents' rule scared it into refusing.
-> We call that **over-refusal**, and it's a failure just like hallucination, only in the opposite direction. The strict prompt protects us from invented answers, but it costs us correct ones. **The rule cuts both ways.** And both failures (making things up, and refusing things you know) belong in your evaluation set. We'll build that on Day 6."
+> "Remember Sofia on slide 9, where the model asked *me* for the ID? Here it does it right: `find_employee("Priya")`, then `get_leave_balance`. The difference is the system prompt in this host, which says 'never ask the user for information a tool can look up'.
+> And look closely at the middle line. On its first try it literally sent **`{{employee_id}}`**, a placeholder, as the ID. The server returned 'unknown ID', and the model corrected itself with E1042. **Errors as results**, slide 12, working through MCP. Final answer: **11 days**, correct."
 
-### Optional, only if you're ahead of time (+3 min): live chat
-```bash
-python -u lab4_rag_pipeline.py --chat
+**The office question (⚠️ a wrong answer, and a great lesson):**
+```text
+USER: How many days a week do I need to be in the office, and what's the home office stipend?
+   -> tools/call search_documents({"query": "office days per week home office stipend", "k": 2})
+DOCUMIND: ... Office Days per Week: New employees are expected to be in the office 5 days per week.
+          ... Home Office Stipend: ... one-time home office stipend of $500 ...
+          For on-call engineers, they receive a stipend of $300 per week ...
 ```
-> "Let's take questions from the room."
+> "Now, honesty time. The stipend, **$500**, is correct. But **'5 days per week' is wrong**: the policy says **3 days**, Tuesday and Thursday as anchor days. So what happened? Think back to Day 3's debugging tree. The model asked the search tool for only **two** results, with a query mixing two topics. The word 'stipend' pulled in the two *stipend* chunks: the home office stipend, and the on-call stipend, which has nothing to do with the question. The chunk that says '3 days' **never came back**. That's a **retrieval problem**. And then, instead of saying 'I couldn't find that', the model **invented** '5 days'. That's a **generation problem**: a hallucination.
+> So both Day 3 failure types happened in one answer, and they arrived **through a tool**. The slide calls this the honest observation: 'search results also leaked unrelated facts'. You can see the on-call stipend sitting there, Day 2's distractor problem. **Tool output goes into the context just like retrieved documents, so all the context rules still apply.**"
 
-Good prompts if the room is quiet: *"Can I expense a gym membership?"* (no, it's listed as not reimbursable), *"How fast does Atlas go?"* (2 m/s, 1 m/s near people), *"Who is the CEO?"* (should refuse; it's not in the documents). After each answer, point at `retrieved` and `citations`. Press Enter on an empty line to quit.
+### Step 4: a prompt (user-controlled)
+```text
+/policy_answer expands to:
+  Answer this Lumen Robotics policy question: Can I expense a gym membership?
+  Use the search_documents tool first. Answer in under 100 words, cite doc ids in [brackets] ...
+DOCUMIND: Based on [expense_policy#6], gym memberships are not reimbursable. You should contact the HR team ...
+```
+> "Last primitive: a **prompt**. The user picks it, usually as a slash command, `/policy_answer`. The server turned it into a full, well-written instruction, the model searched, and the answer is correct and cited: **gym memberships aren't reimbursable**."
 
 ### Important things to cover
-- The pipeline: hybrid search → top 4 chunks → prompt with IDs → answer → **citation check**.
-- Experiment 1: the exact prompt. **Docs first, question last**; the model was never trained on this policy.
-- Experiment 2: correct answers, correct citations, **"all valid"**; the 200 kg answer shows reasoning.
-- **Correct refusal** (dental) vs **over-refusal** (Paris: the answer was retrieved and still refused).
-- Both failure types go into the eval set.
+- The host **hard-codes nothing**: discovery found 4 tools (with read-only / destructive hints), 2 resources, 2 prompts.
+- **Resources** = app/user-controlled, no model decision. **Tools** = model-controlled. **Prompts** = user-controlled.
+- The host **hid `create_ticket`**: hosts decide which tools to expose.
+- Priya → `find_employee` → `get_leave_balance` → **11 days** (with a self-corrected placeholder call).
+- **Office question: wrong "5 days"** (truth: 3). Retrieval missed the chunk, then the model invented a number. Tool output follows the same context rules as Days 2–3.
+- `/policy_answer` → gym membership not reimbursable, cited.
 
-> **On slide 20 (not a demo slide),** quote Experiment 4 from the same output: "In a chat, the user asks *'and what about Tokyo?'*. Alone, that sentence means nothing to a search engine. So we asked qwen to rewrite it using the conversation, and it produced **'hotel limit in Tokyo'**. Search found the travel section, and the answer was **$300**, correctly cited. Honest note: even the raw question found the right chunk here, because the rare word 'Tokyo' matched. A follow-up like 'and is that the same for flights?' has nothing to match at all, and that's where rewriting saves you."
-
-➡️ **Bridge to slide 20:** "People don't ask standalone questions in a chat, though. They ask follow-ups."
+➡️ **Bridge to slide 23:** "That's our host, our code, and a small local model. Now the real test of 'any app can use any tool': **someone else's** host."
 
 ---
 
-## 7. 🖼️ Slide 22 — LIVE DEMO: "Which retriever finds the answer first?" (1:39–1:45 · 6 min)
-**Lab 5, Experiment 1**
+## 8. 🖼️ Slide 23 — LIVE DEMO: "Client #2: same server, someone else's host" (1:45–1:52 · 7 min)
+**Claude Code (VS Code extension) on the same DocuMind server**
 
 ### Set it up
-> "So far I've shown you five questions here and three there. That's anecdotes, not evidence. Let's measure properly.
-> We have a **test set**, `golden_qa.json`." *(Show it in the editor for 15 seconds.)* "26 answerable questions, and each one is labelled with the document and the exact phrase that answers it. For example: *'How many days of annual leave do full-time employees get?'* should find the leave policy, specifically the phrase '24 days of paid annual leave'.
-> Lab 5 runs all 26 questions through all three retrievers and checks where the right chunk lands. And there's **no LLM involved at all**, just search. So it's fast, it's free, and it gives the same answer every time."
-
-Explain the two numbers before running:
-> "Two scores. **Recall at k**: out of the 26 questions, for what percentage was the right chunk in the top 1, top 3 or top 5? And **MRR**, mean reciprocal rank: on average, how high was the first correct result? 1.0 means it was always first; 0.5 would mean it was usually second."
-
-> "After what we saw in Lab 3, which one do you expect to win?"
-
-▶️ **Run:**
+> "This is the moment the whole day builds up to. On this machine I have **Claude Code**, Anthropic's coding assistant, running in VS Code. It's a completely different host from ours: different company, different model (a frontier model in the cloud instead of qwen on our CPU), different code. Nobody who built Claude Code has ever heard of DocuMind.
+> Yesterday I registered our server with one command." Show it (it's already done; don't re-run it):
 ```bash
-python -u lab5_retrieval_eval.py
+claude mcp add documind -- <venv python> ".../labs/mcp_server/documind_server.py"
 ```
-(About 11 seconds; it prints both experiments.)
+> "That just tells Claude Code: 'here's a program; start it and talk MCP to it over stdio'. The **same file** Lab 4 just used."
 
-### Walk the output
-```text
-config                        R@1    R@3    R@5    MRR   misses@5
-dense                         92%   100%   100%   0.96   -
-bm25                          92%   100%   100%   0.96   -
-hybrid                       100%   100%   100%   1.00   -
-```
-> "Meaning search puts the right chunk first **92%** of the time. Keyword search also 92%, but here's the interesting bit: they fail on **different** questions, because each librarian has different blind spots. Put them together and **hybrid gets 100%: the right chunk first, every single time.** MRR of 1.00.
-> Now look at the top-3 column: **all three hit 100%.** On a small knowledge base like ours, everyone *finds* the answer somewhere in the top three. The real difference is **ranking**, and ranking matters, because the model pays the most attention to what's at the top."
+### Do it
+1. Open the **Claude Code panel** in VS Code. Type **`/mcp`**.
+   > "Here it is: **documind · connected**, with its tools listed. Claude Code just did the same discovery step our Lab 4 did."
+2. Ask:
+   > *"Using documind, what's the hotel limit in Tokyo and who approves a $3,000 expense? Cite the document ids."*
+3. **The first time, Claude Code asks permission** to use the DocuMind tool. Pause on it:
+   > "Look at this. Claude Code is asking **me** whether it may run this tool. That's slide 2 again, the model requests and the host decides, and this host puts a human in the loop. Approve."
 
-Add the honest caveat (it's on the slide):
-> "One caveat, and I want to be upfront about it: our test questions are phrased quite close to the documents, so the numbers look almost perfect. Real users type 'whats teh holiday allownce', or ask two things at once. Add those kinds of questions to your test set and watch these numbers move. That's the point of having one."
+### What you'll see (tested on this VM; takes about 10 seconds)
+> **Tokyo hotel limit:** $300 per night. Tokyo is one of the high-cost cities, along with London, New York, San Francisco and Zurich; everywhere else it's $220. **[expense_policy#4]**
+> **Who approves a $3,000 expense:** your department head ($500 to $5,000). Under $500, your direct manager; over $5,000, the CFO with a written business case. **[expense_policy#3]**
+
+> "Both correct, both cited, straight from our policy documents. And it called the **same `search_documents` function**, in the **same server file**, that our little Python host used a minute ago."
+
+### Land the lesson
+> "So: two completely different hosts, a small local model and a frontier cloud model, and **neither was written for DocuMind**. And the server didn't change by a single line. That's **N + M instead of N × M**. Build the tool server once, and every MCP-compatible app can use it: Claude Code, VS Code, Claude Desktop, ChatGPT, your own app. **That's what MCP is for.**"
+
+Optional, if you have a minute: type `/mcp__documind__policy_answer` to show that the server's **prompts** appear in Claude Code as slash commands.
+
+### If something goes wrong
+- `/mcp` shows **failed**, or the search errors out after ~30 seconds → **Ollama isn't running** (the server's search needs it for embeddings). Start it: `OLLAMA_KEEP_ALIVE=3h $B/ollama/start-ollama.sh`, then reconnect in `/mcp`.
+- Claude Code says it couldn't reach DocuMind → same cause. Don't improvise: say "the local search engine is down, here's the answer from our rehearsal", and read the answer above.
 
 ### Important things to cover
-- A golden test set = real questions labelled with the chunk that answers them (26 here).
-- **Recall@k** and **MRR** explained in plain words.
-- Dense 92%, BM25 92% (different misses), **hybrid 100%, MRR 1.00**.
-- Everyone 100% at top 3: the difference is ranking.
-- No LLM needed: tune retrieval first, because it's cheap and deterministic.
-- Caveat: questions are close to the docs; real users are messier.
+- A different host, company and model, using **the same server file**, unchanged.
+- `/mcp` = discovery; the **permission prompt** = the host decides (a human in the loop).
+- Correct, cited answers: Tokyo **$300**, $3,000 → **department head**.
+- **N + M, not N × M.**
 
-➡️ **Bridge to slide 23:** "That compared retrievers. The same lab has one more experiment, and it's the money slide."
-
----
-
-## 8. 🖼️ Slide 23 — LIVE DEMO: "Chunking is the #1 lever" (1:45–1:52 · 7 min)
-**Lab 5, Experiment 2** (already printed; just scroll down)
-
-### Set it up
-> "Same 26 questions. Same hybrid retriever. The **only** thing we change is **how we cut the documents into chunks**. Four ways:
-> One: **ours**, structure-aware. Split at each heading, and keep the 'Document > Section' header.
-> Two: the naive approach. Cut every **200 characters**, wherever that lands, even in the middle of a word, with no header.
-> Three: the same, but with **50 characters of overlap**, so each chunk repeats the end of the previous one.
-> Four: don't chunk at all. Each of our seven **whole documents** is one chunk.
-> And for each one we also print how many characters get **sent to the model per question**, because that's what you pay for."
-
-> "Which do you think wins? And what's the catch with whole documents?"
-
-### Walk the output
-First the top half, the sizes:
-```text
-  structure-aware (default)        45 chunks, avg 186 chars -> ~743 chars sent to the LLM per question
-  fixed 200 chars, no overlap      50 chunks, avg 186 chars -> ~745 chars ...
-  fixed 200 chars, 50 overlap      66 chunks, avg 185 chars -> ~740 chars ...
-  whole document per chunk          7 chunks, avg 1,331 chars -> ~5,324 chars ...
-```
-Then the results, matching the slide exactly:
-```text
-config                        R@1    R@3    R@5    MRR   misses@5
-structure-aware (d (45ch)    100%   100%   100%   1.00   -
-fixed 200 chars, n (50ch)     81%    88%    96%   0.87   ['q10']
-fixed 200 chars, 5 (66ch)     96%    96%   100%   0.97   -
-whole document per (7ch)      96%   100%   100%   0.97   -
-```
-> "Our structure-aware chunks: **100%**. Every answer found first.
-> Naive 200-character chunks: **81%**. Same documents, same search engine, and we just cut them badly. Sentences get sliced in half, and so do the answers. It even lost one question completely from the top five: **q10**, *'Can I fly premium economy on a 7-hour flight?'*. The answer, 'premium economy is allowed for flights of 6 hours or more', got cut in two, so neither half matches properly.
-> Add 50 characters of overlap: back up to **96%**. The overlap stitches the broken sentences back together. A cheap fix.
-> And whole documents: **96%**, which looks fine… until you look back at the top half. Instead of about **740 characters per question**, we're sending about **5,300**. That's **seven times the tokens**, so seven times the cost, slower answers, and more text for the model to get lost in. Remember lost in the middle from Day 2? It 'finds' the answer by sending almost everything."
-
-### Land the punchline
-> "So, the same data, the same model, the same search, and the difference between **81% and 100%** came down to *how we cut the text*. **Chunking is the number one lever in RAG.** And the only reason we know that is **because we measured it.** When someone on your team says 'let's switch to a fancier vector database', ask them: have we measured our chunking yet?"
-
-### Important things to cover
-- Only the chunking changes; everything else is identical.
-- Structure-aware **100%** · naive 200 chars **81%** (q10 split mid-sentence) · overlap **96%** · whole docs **96%**.
-- **The hidden cost:** whole docs send ~5,300 vs ~740 characters, **7× the tokens**.
-- Always weigh retrieval scores against the tokens you send.
-- Chunking is the #1 lever, and you only know because you measured.
-
-➡️ **Bridge to slide 24:** "Last question of the day, and the one your manager will ask: why RAG at all, and not fine-tuning or just a huge context window?"
+➡️ **Bridge to slide 24:** "Which brings us to the scary part. If any app can plug in any tool server, what can go wrong?"
 
 ---
 
@@ -417,29 +382,35 @@ whole document per (7ch)      96%   100%   100%   0.97   -
 ### Where this VM differs from the slides
 | Slide | Slide says | This VM shows | What to say |
 |---|---|---|---|
-| 9 (and 6) | Sick leave 0.692 just ahead of annual leave 0.664 | Sick leave #1, working abroad #2, annual leave **#3** (0.665) | "Live it's even worse: the right answer is only third." |
-| 10 | 2.6 / 25 / 71 ms | 3.6 / 5.7 / 16.9 ms | "This server is faster, but 300K vectors already need ~1 GB of RAM. Now picture 100 million." |
-| 14 | $3,000 question fell #1 → #10 after reranking | Stayed at #1 | "Today it behaved; on the slide's run it broke a correct #1. Inconsistent, so measure it." |
-| 7, 13, 19, 22, 23 | — | **Identical** to the slides | — |
+| 9 | Sofia → `find_employee` → `get_leave_balance` → 12 | No tool call: it **asked the user for her ID** | "Small models don't always plan two steps. Watch Lab 4 do it right with a better system prompt." |
+| 10 | `calculator("3 + 2")` → "5 new members!" | `get_leave_balance("E1234")`: an **invented ID** to say hello | "Different run, same disease: tool-happy." |
+| 11 | get_leave_balance, 11 − 4 = 7, get_today | **Identical** | — |
+| 13 | Vague 3/12 → precise 9/12 | **5/12 → 11/12**; only London still missed | "Same story: six more right, from words alone." |
+| 22 | Priya → 11 days; office "3 days… $500" | Priya ✓ (after a `{{employee_id}}` placeholder retry); office answer says **"5 days" (wrong)** | Retrieval missed the chunk, then the model invented a number: Day 3's two failure types, through a tool. |
+| 23 | — | Tested 10 Dec: Tokyo $300, $3,000 → department head, cited | — |
 
 ### If something goes wrong
 | Problem | Fix |
 |---|---|
-| `Ollama not reachable` | `$B/ollama/start-ollama.sh`, wait 3 s, rerun |
-| `Model not found` | `ollama list`; if empty, run `stop-ollama.sh` then `start-ollama.sh`. Don't `ollama pull` (the firewall blocks it) |
-| `No such file` | You're not in `day 3/labs`, or there's a typo: use Tab-completion |
-| A demo hangs | Ctrl-C and open the matching file in `day 3/backup_outputs/`: "here's the rehearsal run, same model" |
+| `Ollama not reachable`, or searches time out after ~30 s | `$B/ollama/start-ollama.sh`, wait 3 s, rerun (the VM may have rebooted) |
+| `Model not found` | `ollama list`. If empty, run `stop-ollama.sh` then `start-ollama.sh`. **Don't `ollama pull`** (the firewall blocks it) |
+| `No such file` | You're not in `day 4/day04_tool_calling_mcp/labs`, or there's a typo: use Tab-completion |
+| A demo hangs | Ctrl-C and open the matching file in `day 4/backup_outputs/`: "here's the rehearsal run, same model" |
+| `/mcp` shows documind failed | Start Ollama, then reconnect from `/mcp` |
 
 ### Commands
 ```bash
 B=/app/aitalentquestV3/aitalentquest-aks-fnb/fbs-kscbnj
+OLLAMA_KEEP_ALIVE=3h $B/ollama/start-ollama.sh
 source $B/labs-env.sh
-cd "$B/day 3/labs"
+cd "$B/day 4/day04_tool_calling_mcp/labs"
 
-python -u lab1_embeddings_basics.py      # slide 7  (+ quote on slides 8 and 9)   ~1 s
-python -u lab2_vector_search.py          # slide 9  (+ quote on slide 10)         ~6 s
-python -u lab3_hybrid_and_rerank.py      # start on slide 12 → slide 13 (+ 14)   ~55 s
-python -u lab4_rag_pipeline.py           # slide 19 (+ quote on slide 20)        ~31 s
-python -u lab4_rag_pipeline.py --chat    # optional, slide 19 (empty line quits)
-python -u lab5_retrieval_eval.py         # slides 22 and 23                       ~11 s
+python -u lab1_function_calling.py             # end of slide 8 → slides 9 and 10   ~36 s
+python -u lab3_tool_calling_from_scratch.py    # slide 11                            ~33 s
+python -u lab2_tool_descriptions.py            # start on slide 12 → slide 13        ~93 s
+python -u lab4_mcp_client_ollama.py            # slide 22                            ~40 s
+# slide 23: Claude Code panel → /mcp → ask the Tokyo / $3,000 question
+
+# After Day 4, remove the Claude Code registration:
+~/.vscode-server/extensions/anthropic.claude-code-2.1.337/resources/native-binary/claude mcp remove documind -s local
 ```

@@ -1,1 +1,2 @@
-https://claude.com/cai/oauth/authorize?code=true&client_id=9d1c250a-e61b-44d9-88ed-5944d1962f5e&response_type=code&redirect_uri=https%3A%2F%2Fplatform.claude.com%2Foauth%2Fcode%2Fcallback&scope=org%3Acreate_api_key+user%3Aprofile+user%3Ainference+user%3Asessions%3Aclaude_code+user%3Amcp_servers+user%3Afile_upload+user%3Aplugins+user%3Aprivacy_consents%3Awrite+org%3Adesktop_config&code_challenge=IpHgUAAan1gGQen4iDszhZ9CNCnVQyxl_OUE1KL72EY&code_challenge_method=S256&state=shmaO4h6jW7Cj4wG92E7zfh7xxnX153M0j4FQvMALNc
+
+5DeOAnFR1P59rNXb0b2vBLDwkACYTvqShLPcbZiSObmVuqGd#shmaO4h6jW7Cj4wG92E7zfh7xxnX153M0j4FQvMALNc
